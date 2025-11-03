@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>2048 - online
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body class="theme-classic">
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.svg" alt="2048 logo" class="logo" />
+      <h1>2048</h1>
+    </div>
+    <div class="auth-controls">
+      <span class="user">User: <strong id="user-label">Guest</strong></span>
+      <button id="sign-in" class="btn">Sign in</button>
+      <button id="sign-out" class="btn outline" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="game" data-mode="preset">
+    <div class="controls">
+      <div class="scoreboard">
+        <div class="box">
+          <div class="box-label">Score</div>
+          <div id="score" class="box-value">0</div>
+        </div>
+        <div class="box">
+          <div class="box-label">Best</div>
+          <div id="best-score" class="box-value">—</div>
+        </div>
+      </div>
+
+      <div class="right-controls">
+        <div class="modebar">
+          <div class="field">
+            <div class="field-label">Mode</div>
+            <div class="select" id="mode-select" tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="mode-list" data-value="4">
+              <span class="select-value">4 x 4 (Classic)</span>
+              <span class="caret" aria-hidden="true"></span>
+              <ul class="select-list" id="mode-list" role="listbox">
+                <li role="option" data-value="4" aria-selected="true">4 x 4 (Classic)</li>
+                <li role="option" data-value="8">8 x 8</li>
+                <li role="option" data-value="16">16 x 16</li>
+                <li role="option" data-value="custom">Custom…</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="field hidden" id="custom-field">
+            <div class="field-label">Size</div>
+            <div class="select" id="size-select" tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="size-list" data-value="8">
+              <span class="select-value">8 x 8</span>
+              <span class="caret" aria-hidden="true"></span>
+              <ul class="select-list" id="size-list" role="listbox">
+                <li role="option" data-value="3">3 x 3</li>
+                <li role="option" data-value="4" aria-selected="true">4 x 4</li>
+                <li role="option" data-value="5">5 x 5</li>
+                <li role="option" data-value="6">6 x 6</li>
+                <li role="option" data-value="7">7 x 7</li>
+                <li role="option" data-value="8">8 x 8</li>
+                <li role="option" data-value="9">9 x 9</li>
+                <li role="option" data-value="10">10 x 10</li>
+                <li role="option" data-value="11">11 x 11</li>
+                <li role="option" data-value="12">12 x 12</li>
+                <li role="option" data-value="13">13 x 13</li>
+                <li role="option" data-value="14">14 x 14</li>
+                <li role="option" data-value="15">15 x 15</li>
+                <li role="option" data-value="16">16 x 16</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Opponent</div>
+            <div class="select" id="opponent-select" tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="opponent-list" data-value="solo">
+              <span class="select-value">Solo</span>
+              <span class="caret" aria-hidden="true"></span>
+              <ul class="select-list" id="opponent-list" role="listbox">
+                <li role="option" data-value="solo" aria-selected="true">Solo</li>
+                <li role="option" data-value="ai">AI Race</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="field hidden" id="ai-speed-field">
+            <div class="field-label">AI Speed</div>
+            <div class="select" id="ai-speed-select" tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="ai-speed-list" data-value="3">
+              <span class="select-value">Normal</span>
+              <span class="caret" aria-hidden="true"></span>
+              <ul class="select-list" id="ai-speed-list" role="listbox">
+                <li role="option" data-value="1">Very Slow</li>
+                <li role="option" data-value="2">Slow</li>
+                <li role="option" data-value="3" aria-selected="true">Normal</li>
+                <li role="option" data-value="4">Fast</li>
+                <li role="option" data-value="5">Insane</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Theme</div>
+            <div class="select" id="theme-select" tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="theme-list" data-value="classic">
+              <span class="select-value">Classic</span>
+              <span class="caret" aria-hidden="true"></span>
+              <ul class="select-list" id="theme-list" role="listbox">
+                <li role="option" data-value="classic" aria-selected="true">Classic</li>
+                <li role="option" data-value="dark">Dark</li>
+                <li role="option" data-value="disco">Disco</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button id="hint-btn" class="btn outline" title="Suggest a move (H)">Hint</button>
+          <button id="pause-btn" class="btn outline" title="Pause (P)">Pause</button>
+          <button id="new-game" class="btn primary">New Game</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-wrapper">
+      <div id="board" class="board" aria-label="2048 game board" role="application">
+        <div class="grid" id="grid" aria-hidden="true"></div>
+        <div class="tiles" id="tiles"></div>
+
+        <div class="message hidden" id="message" aria-live="assertive">
+          <div class="message-content">
+            <div id="message-text" class="message-text"></div>
+            <div class="message-actions">
+              <button id="resume" class="btn" hidden>Resume</button>
+              <button id="keep-playing" class="btn">Keep playing</button>
+              <button id="restart" class="btn primary">New Game</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="race-timer" class="race-timer hidden">00:00.0</div>
+    <p class="hint">Use your arrow keys or swipe to move the tiles. Combine them to reach 2048! 🎉</p>
+  </main>
+
+  <!-- AI HUD (mini board, bottom-left) -->
+  <div id="ai-hud" class="ai-hud hidden" aria-label="AI opponent window">
+    <div class="ai-header">
+      <span class="ai-title">AI</span>
+      <span id="ai-speed-label" class="ai-speed-label">Normal</span>
+    </div>
+    <div class="ai-board" id="ai-board">
+      <div class="ai-grid" id="ai-grid"></div>
+      <div class="ai-tiles" id="ai-tiles"></div>
+    </div>
+    <div id="ai-timer" class="ai-timer">00:00.0</div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text">Login to save your best score.</span>
+    <button id="toast-close" class="toast-close" aria-label="Close">✕</button>
+  </div>
+
+  <!-- Load in order with defer -->
+  <script src="auth.js" defer></script>
+  <script src="AI.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
